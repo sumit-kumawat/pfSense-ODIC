@@ -1,0 +1,63 @@
+pfSense-pkg-oauth2(1) -- OpenID Connect authentication server package for pfSense
+
+Synopsis
+    pkg install pfSense-pkg-oauth2
+
+Description
+    This package adds an "OAuth2 / OpenID Connect" authentication server type to
+    pfSense's System > User Manager interface. Once configured with an OIDC
+    provider (e.g. Authentik at https://auth.conzex.com), administrators can
+    log in to the webConfigurator using their external identity while the
+    existing local database authentication model is preserved.
+
+    Key features:
+    - Authorization-code flow with PKCE S256, state/nonce validation
+    - Discovery document + JWKS cache with circuit breaker
+    - User mapping by OIDC claim (username, email, full name, groups)
+    - Opt-in autocreate of local pfSense users with configurable default group
+    - Explicit OIDC-to-local-group mapping table; admins never assigned
+      automatically; admin rights require manual local-user editing
+    - Front-channel logout redirect to provider end_session_endpoint
+    - Fail-closed validation; all errors deny login and are logged to syslog
+    - Structured correlation-ID logging; no PII beyond username in logs
+    - TLS-only outbound HTTP; client secret never exposed to the browser
+    - CSRF-protected callback; session-ID rotation on login
+
+    Configuration:
+    After installation, go to System > User Manager > Authentication Servers
+    and click "Add". Select "OAuth2 / OpenID Connect" and enter:
+    - Descriptive name
+    - Discovery URL (or manual endpoints: authorization, token, JWKS, introspection,
+      end_session_endpoint)
+    - Client ID and Client Secret from the OIDC provider
+    - Scopes (default: openid profile email)
+    - Username claim default: preferred_username
+    - Email claim default: email
+    - Full-name claim default: name
+    - Group claim default: groups
+    - Default group (the local pfSense group assigned when autocreate is enabled)
+    - Autocreate toggle (if enabled, creates the local user on first successful
+      login with the default group; if disabled, the user must be pre-provisioned
+      in the local database)
+    - MFA hint (informational)
+
+    Break-glass access:
+    The local `admin` user (Local Database) always works regardless of the OIDC
+    provider state. The package never replaces or overrides the local login.
+
+    Upgrade:
+    Versioned config schema migrations are supported. On upgrade, the package
+    injects new schema fields as needed. See the README for the migration path.
+
+    Limitations:
+    - Does not work if the official pfSense OIDC package (pfSense-pkg-oidc or
+      pfSense-pkg-openid-connect) is installed; this package conflicts with them.
+    - Group mapping is explicit only; no automatic privilege escalation from
+      OIDC groups to admin.
+    - Outbound TLS to the OIDC provider must be allowed via firewall rules.
+
+See Also
+    pfSense-pkg-oidc(1), pfSense-pkg-openid-connect(1)
+    https://auth.conzex.com
+
+pfSense-pkg-oauth2(1)                                               August 2025

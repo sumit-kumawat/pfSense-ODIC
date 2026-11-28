@@ -1,0 +1,22 @@
+# pfSense-pkg-oauth2 package file list
+# All paths are relative to /usr/local (the pkg stage prefix)
+
+# Package manager metadata
+pkg/pfSense-pkg-oauth2.xml
+
+# Web endpoints (GUI hooks + callback)
+www/oauth2_login_hook.php
+www/oauth2_authorize.php
+www/oauth2_callback.php
+www/oauth2_logout_hook.php
+
+# Core OIDC client library (discovery, JWKS, PKCE, token, validation,
+# user mapping, rate limiting, circuit breaker, structured logging)
+lib/php/oidc.php
+
+# Icons
+share/pfSense-pkg-oauth2/oauth2_authserver.png
+share/pfSense-pkg-oauth2/oauth2_login_button.svg
+
+# Documentation
+man/man1/pfSense-pkg-oauth2.1.gz

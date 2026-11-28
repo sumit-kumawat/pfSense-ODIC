@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<pkg>
+  <name>pfSense-pkg-oauth2</name>
+  <version>1.0.0</version>
+  <description>OpenID Connect authentication server package for pfSense.
+Allows pfSense administrators to log in to webConfigurator via an external
+OIDC provider (e.g. Authentik) while preserving the existing local database
+authentication model, privilege mapping, and break-glass admin access.</description>
+  <category>Authentication</category>
+  <author>sumit.kumawat</author>
+  <website>https://github.com/sumitkumawat/pfSense-pkg-oauth2</website>
+  <license>BSD 2-Clause</license>
+
+  <files>
+    <origin>pfSense-pkg-oauth2.xml</origin>
+    <destination>/usr/local/pkg/</destination>
+  </files>
+
+  <icons>
+    <file>share/pfSense-pkg-oauth2/oauth2_authserver.png</file>
+  </icons>
+
+  <dependencies>
+    <php>
+      <min Version="8.1"/>php 8.1+ is required for the PDO and openssl extensions used.
+    </php>
+  </dependencies>
+
+  <conflicts>
+    <pkg>pfSense-pkg-oidc</pkg>
+    <pkg>pfSense-pkg-openid-connect</pkg>
+  </conflicts>
+
+  <variables>
+    <!-- No runtime variables; all config stored in $config['system']['authserver'] -->
+  </variables>
+</pkg>
